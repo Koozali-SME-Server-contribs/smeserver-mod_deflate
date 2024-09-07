@@ -1,0 +1,8 @@
+{
+    my $status = $modDeflate{status} || 'disabled';
+    if ( $status eq "enabled" )
+    {
+        $OUT = "LoadModule deflate_module        modules/mod_deflate.so";
+    }
+}
+

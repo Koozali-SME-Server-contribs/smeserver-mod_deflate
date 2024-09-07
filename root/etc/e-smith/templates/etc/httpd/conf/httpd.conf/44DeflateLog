@@ -1,0 +1,13 @@
+{
+    my $status = $modDeflate{status} || 'disabled';
+    if ( $status eq "enabled" )
+    {
+        $OUT .= qq(
+		DeflateFilterNote Input input_info
+		DeflateFilterNote Output output_info
+		DeflateFilterNote Ratio ratio_info
+		LogFormat '"%r" %{output_info}n/%{input_info}n (%{ratio_info}n%%)' deflate
+		CustomLog /var/log/httpd/deflate_log deflate
+        );
+    }
+}

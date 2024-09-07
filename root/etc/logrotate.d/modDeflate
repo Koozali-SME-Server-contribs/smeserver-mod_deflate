@@ -1,0 +1,11 @@
+#/var/log/httpd/deflate_log {
+#        missingok
+#        daily
+#        size 1M
+#        rotate 10
+#        compress
+#        notifempty
+#        copytruncate
+#
+#}
+
