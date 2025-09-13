@@ -6,7 +6,7 @@ Summary: SME server mod_deflate activation
 %define name smeserver-mod_deflate
 Name: %{name}
 %define version 1.2
-%define release 7
+%define release 8
 Version: %{version}
 Release: %{release}%{?dist}
 License: Freely distributable
@@ -20,6 +20,10 @@ Requires: smeserver-release >= 8
 AutoReqProv: no
 
 %changelog
+* Fri Sep 12 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.2-8.sme
+- enable mod deflate for ibays [SME: 12076]
+  ibays{modDeflate} enabeld by default
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.2-7.sme
 - Fix e-smith references in smeserver-mod_deflate [SME: 12732]
 

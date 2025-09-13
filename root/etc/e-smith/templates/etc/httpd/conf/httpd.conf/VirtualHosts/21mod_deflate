@@ -1,0 +1,23 @@
+{
+    use esmith::AccountsDB;
+    my $accounts = esmith::AccountsDB->open_ro;
+
+    use esmith::DomainsDB;
+    my $domains = esmith::DomainsDB->open_ro;
+
+    $OUT = "";
+    my $status = $modDeflate{status} || 'disabled';
+    return "# mod_deflate disabled\n" if $status eq "disabled";
+
+    my $compression = $modDeflate{level} || '5';
+
+    my $ibay = $virtualHostContent;
+    my $status = $accounts->get_prop($ibay, "modDeflate") || "enabled";
+    return "# mod_deflate disabled for $ibay\n" if $status eq "disabled";
+    $OUT = '
+		<filesMatch "\\.(css|js|html|txt)\$">
+                    SetOutputFilter DEFLATE
+                </filesMatch>
+';
+
+}
